@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Minggu 5</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <h2>Formulir Validasi</h2>
+
+        <form id="myForm">
+            <label for="nama">Nama:</label>
+            <input type="text" id="nama" name="nama">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+
+            <div class="error" id="errorMsg"></div>
+
+            <button type="submit">Kirim</button>
+        </form>
+
+        <div class="success" id="successMsg"></div>
+    </div>
+<script>
+        const form = document.getElementById('myForm');
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            errorMsg.textContent = '';
+            successMsg.textContent = '';
+
+    
+            if (nama === '' || email === '' || password === '') {
+                errorMsg.textContent = 'Semua kolom harus diisi!';
+                return;
+            }
+
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                errorMsg.textContent = 'Format email tidak valid!';
+                return;
+            }
+
+            if (password.length < 8) {
+                errorMsg.textContent = 'Password harus minimal 8 karakter!';
+                return;
+            }
+
+            successMsg.textContent = 'Formulir berhasil dikirim!';
+            form.reset();
+        });
+    </script>
+    
+</body>
+</html>
